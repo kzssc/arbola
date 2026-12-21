@@ -1,0 +1,24 @@
+/* Coming soon page. Uses the tokens and text styles from style.css */
+.soon { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+.soon__text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-700); padding: var(--spacing-400) var(--spacing-400) var(--spacing-400) max(var(--spacing-400), calc((100vw - var(--page)) / 2 + var(--spacing-300))); }
+.soon__brand { font-family: var(--serif); font-size: 1.75rem; line-height: 2rem; letter-spacing: 0.02em; text-decoration: none; }
+.soon__main { display: grid; gap: var(--spacing-400); max-width: 34rem; }
+.soon__main h1 { margin-top: var(--spacing-200); }
+.soon__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-300); padding-top: var(--spacing-100); }
+.soon__note { max-width: 28rem; }
+.soon__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-100) var(--spacing-300); padding-top: var(--spacing-200); border-top: 1px solid var(--rule); }
+.soon__foot a { text-underline-offset: 3px; }
+.soon__visual { position: relative; overflow: hidden; background: #ddd8cf; min-height: 50vh; }
+.soon__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; opacity: 0; transform: scale(1.04); transition: opacity 1200ms var(--ease), transform 1800ms var(--ease); }
+.soon__visual img.loaded { opacity: 1; transform: none; }
+.soon__main > * { opacity: 0; transform: translateY(24px); animation: soon-in 900ms var(--ease) forwards; animation-delay: calc(var(--i, 0) * 120ms + 150ms); }
+@keyframes soon-in { to { opacity: 1; transform: none; } }
+@media (max-width: 899px) {
+  .soon { grid-template-columns: 1fr; }
+  .soon__visual { order: -1; min-height: 0; height: 52vh; }
+  .soon__text { padding: var(--spacing-300); gap: var(--spacing-600); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soon__main > * { animation: none; opacity: 1; transform: none; }
+  .soon__visual img { transition: opacity 300ms linear; transform: none; }
+}
