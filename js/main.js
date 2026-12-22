@@ -110,4 +110,13 @@
       }, 3000);
     });
   }
+  var heroTree = document.getElementById("hero-tree");
+  if (heroTree) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { heroTree.classList.add("in"); io.disconnect(); } });
+      }, { threshold: 0.25 });
+      io.observe(heroTree);
+    } else heroTree.classList.add("in");
+  }
 })();

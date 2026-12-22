@@ -1,9 +1,4 @@
 (function () {
-  var img = document.querySelector(".soon__visual img");
-  if (img) {
-    if (img.complete) img.classList.add("loaded");
-    else img.addEventListener("load", function () { img.classList.add("loaded"); });
-  }
   var btn = document.getElementById("open-chat");
   var note = document.getElementById("chat-note");
   if (!btn) return;

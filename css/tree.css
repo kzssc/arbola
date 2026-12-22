@@ -1,0 +1,17 @@
+:root { --leaf: #3f5a45; --panel: #ece7dd; }
+.tree { width: 100%; height: 100%; max-height: calc(100svh - 128px); color: var(--ink); overflow: visible; }
+.branches path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--l) var(--ease) var(--t) forwards; }
+.ground { stroke: var(--ink); stroke-width: 1; opacity: .5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1400ms var(--ease) forwards; }
+.leaves circle { fill: var(--leaf); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); animation: leaf 900ms var(--ease) var(--t) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes leaf { to { opacity: .85; transform: none; } }
+
+
+/* Tree inside the content homepage hero */
+.hero__visual--tree { background: var(--panel); display: flex; align-items: flex-end; justify-content: center; padding: var(--spacing-600) var(--spacing-400) var(--spacing-400); }
+.hero__visual--tree .tree { max-height: 100%; }
+.hero__visual--tree:not(.in) .tree * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .branches path, .ground { animation: none; stroke-dashoffset: 0; }
+  .leaves circle { animation: none; opacity: .85; transform: none; }
+}
