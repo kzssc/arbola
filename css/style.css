@@ -250,12 +250,13 @@ main { display: block; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--ink); color: var(--paper); padding-block: var(--spacing-800) var(--spacing-400); }
-.footer__mark { font-family: var(--serif); font-size: 8rem; line-height: 1; letter-spacing: -0.02em; }
+.footer__mark { line-height: 0; }
+.footer__mark img { width: min(100%, 200px); height: auto; filter: invert(1); opacity: .94; }
 .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-200); margin-top: var(--spacing-700); padding-top: var(--spacing-200); border-top: 1px solid rgba(246, 243, 238, 0.25); color: rgba(246, 243, 238, 0.7); }
 .footer nav { display: flex; flex-wrap: wrap; gap: var(--spacing-300); }
 .footer a { text-decoration: none; }
 .footer a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: var(--spacing-50); }
-@media (max-width: 767px) { .footer__mark { font-size: 3.75rem; } .footer__row { margin-top: var(--spacing-500); } }
+@media (max-width: 767px) { .footer__mark img { width: 40%; } .footer__row { margin-top: var(--spacing-500); } }
 
 /* ---------- Legal / 404 pages ---------- */
 .page { padding-top: calc(var(--spacing-900) + var(--spacing-400)); padding-bottom: var(--spacing-900); }
